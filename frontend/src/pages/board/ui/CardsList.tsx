@@ -21,7 +21,7 @@ export function CardsList({ column, cards, onAddCard, onEditCard, onDeleteCard }
           ref={provided.innerRef}
           {...provided.droppableProps}
           className={[
-            'flex min-h-24 flex-col gap-1.5 rounded-md border p-2 transition',
+            'flex min-h-24 flex-1 flex-col gap-1.5 rounded-md border p-2 transition',
             snapshot.isDraggingOver
               ? 'border-indigo-300 bg-indigo-50/60'
               : 'border-dashed border-slate-300 bg-white',

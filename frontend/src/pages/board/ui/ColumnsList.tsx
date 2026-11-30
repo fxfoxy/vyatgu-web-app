@@ -66,8 +66,8 @@ export function ColumnsList({
   }
 
   return (
-    <div className="-mx-4 overflow-x-auto px-4 pb-2">
-      <ul className="flex items-start gap-4">
+    <div className="-mx-4 flex flex-1 flex-col overflow-x-auto px-4 pb-2">
+      <ul className="flex flex-1 items-stretch gap-4">
         {columns.map((column, index) => (
           <li key={column.column_id} className="w-72 shrink-0">
             <ColumnCard
