@@ -4,6 +4,8 @@ import type { ApiFailure, ApiSuccess } from './types'
 type RequestOptions = {
   method?: 'GET' | 'POST'
   body?: unknown
+  /** Параметры строки запроса (для GET, например ?board_id=N). */
+  query?: Record<string, string | number>
 }
 
 type ApiEnvelopeLike = {
@@ -18,7 +20,13 @@ export async function request<T>(
   path: string,
   options: RequestOptions = {},
 ): Promise<ApiSuccess<T>> {
-  const response = await fetch(path, {
+  const url = options.query
+    ? `${path}?${new URLSearchParams(
+        Object.entries(options.query).map(([key, value]) => [key, String(value)]),
+      )}`
+    : path
+
+  const response = await fetch(url, {
     method: options.method ?? 'GET',
     headers: { 'Content-Type': 'application/json' },
     // Куку сессии браузер отправит сам — JS её не читает

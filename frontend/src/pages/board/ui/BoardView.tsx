@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { CardDeleteModal, CardModal, CardsList, useBoardCards } from '../../../features/cards'
 import { ColumnsList, useBoardColumns } from '../../../features/columns-list'
 import { CreateColumnModal } from '../../../features/create-column'
 import { DeleteBoardModal } from '../../../features/delete-board'
 import { EditBoardModal } from '../../../features/edit-board'
-import type { Board, BoardColumn } from '../../../shared/types'
-import { Button } from '../../../shared/ui'
+import type { Board, BoardColumn, Card } from '../../../shared/types'
+import { Alert, Button } from '../../../shared/ui'
 
 type BoardViewProps = {
   board: Board
@@ -14,11 +15,44 @@ type BoardViewProps = {
 
 export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
   const navigate = useNavigate()
-  const { columns, isLoading, error, reload, addColumn, nextOrdinal, canAddColumn } =
-    useBoardColumns(board.board_id)
+
+  const {
+    columns,
+    isLoading,
+    error,
+    reload,
+    addColumn,
+    moveColumn,
+    isMovingColumn,
+    nextOrdinal,
+    canAddColumn,
+  } = useBoardColumns(board.board_id)
+
+  const {
+    cardsByColumn,
+    error: cardsError,
+    reload: reloadCards,
+    operationError,
+    clearOperationError,
+    drag,
+    setDrag,
+    dropTarget,
+    setDropTarget,
+    clearDropTargetForColumn,
+    moveCard,
+    createCardInColumn,
+    updateCard,
+    removeCard,
+  } = useBoardCards(board.board_id)
+
   const [isCreatingColumn, setIsCreatingColumn] = useState(false)
   const [isEditingBoard, setIsEditingBoard] = useState(false)
   const [isDeletingBoard, setIsDeletingBoard] = useState(false)
+
+  // Модалки карточек: создание (для какой колонки) / редактирование / удаление
+  const [creatingForColumn, setCreatingForColumn] = useState<BoardColumn | null>(null)
+  const [editingCard, setEditingCard] = useState<Card | null>(null)
+  const [deletingCard, setDeletingCard] = useState<Card | null>(null)
 
   const handleColumnCreated = (column: BoardColumn) => {
     addColumn(column)
@@ -48,13 +82,65 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
         </div>
       </div>
 
+      {operationError && (
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <Alert message={operationError} />
+          </div>
+          <Button variant="secondary" onClick={clearOperationError} className="shrink-0">
+            Скрыть
+          </Button>
+        </div>
+      )}
+
+      {!operationError && cardsError && (
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <Alert message={cardsError} />
+          </div>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              clearOperationError()
+              reloadCards()
+            }}
+            className="shrink-0"
+          >
+            Повторить
+          </Button>
+        </div>
+      )}
+
       <ColumnsList
         columns={columns}
         isLoading={isLoading}
         error={error}
         canAddColumn={canAddColumn}
+        isMovingColumn={isMovingColumn}
         onRetry={reload}
         onCreate={() => setIsCreatingColumn(true)}
+        onMoveColumn={moveColumn}
+        renderColumnBody={(column) => (
+          <CardsList
+            column={column}
+            cards={cardsByColumn[column.column_id] ?? []}
+            drag={drag}
+            dropTarget={dropTarget}
+            onAddCard={() => setCreatingForColumn(column)}
+            onEditCard={setEditingCard}
+            onDeleteCard={setDeletingCard}
+            onCardDragStart={(cardId, columnId) =>
+              setDrag({ card_id: cardId, column_id: columnId })
+            }
+            onCardDragEnd={() => {
+              setDrag(null)
+              setDropTarget(null)
+            }}
+            onCardDragOver={(columnId, index) => setDropTarget({ column_id: columnId, index })}
+            onCardDragLeave={clearDropTargetForColumn}
+            onCardDrop={(cardId, columnId, index) => moveCard(cardId, columnId, index)}
+          />
+        )}
       />
 
       <CreateColumnModal
@@ -79,7 +165,36 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
         isOpen={isDeletingBoard}
         board={board}
         onClose={() => setIsDeletingBoard(false)}
-        onDeleted={() => navigate('/', { replace: true })}
+        onDeleted={() => {
+          setIsDeletingBoard(false)
+          navigate('/')
+        }}
+      />
+
+      <CardModal
+        isOpen={creatingForColumn !== null || editingCard !== null}
+        column={creatingForColumn}
+        card={editingCard}
+        createCardInColumn={createCardInColumn}
+        updateCard={updateCard}
+        onClose={() => {
+          setCreatingForColumn(null)
+          setEditingCard(null)
+        }}
+        onCreated={() => setCreatingForColumn(null)}
+        onUpdated={() => setEditingCard(null)}
+      />
+
+      <CardDeleteModal
+        isOpen={deletingCard !== null}
+        card={deletingCard}
+        onDelete={async () => {
+          if (deletingCard) {
+            await removeCard(deletingCard)
+          }
+        }}
+        onClose={() => setDeletingCard(null)}
+        onDeleted={() => setDeletingCard(null)}
       />
     </div>
   )

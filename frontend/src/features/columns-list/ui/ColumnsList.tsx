@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { BoardColumn } from '../../../shared/types'
 import { Alert, Button } from '../../../shared/ui'
 import { ColumnCard } from './ColumnCard'
@@ -7,8 +8,13 @@ type ColumnsListProps = {
   isLoading: boolean
   error: string
   canAddColumn: boolean
+  /** Идёт перемещение колонки — стрелки временно отключены. */
+  isMovingColumn: boolean
   onRetry: () => void
   onCreate: () => void
+  onMoveColumn: (columnId: number, direction: -1 | 1) => void
+  /** Тело колонки (карточки) — композиция на стороне страницы. */
+  renderColumnBody: (column: BoardColumn) => ReactNode
 }
 
 export function ColumnsList({
@@ -16,8 +22,11 @@ export function ColumnsList({
   isLoading,
   error,
   canAddColumn,
+  isMovingColumn,
   onRetry,
   onCreate,
+  onMoveColumn,
+  renderColumnBody,
 }: ColumnsListProps) {
   if (isLoading) {
     return (
@@ -56,9 +65,17 @@ export function ColumnsList({
   return (
     <div className="-mx-4 overflow-x-auto px-4 pb-2">
       <ul className="flex items-start gap-4">
-        {columns.map((column) => (
+        {columns.map((column, index) => (
           <li key={column.column_id} className="w-72 shrink-0">
-            <ColumnCard column={column} />
+            <ColumnCard
+              column={column}
+              canMoveLeft={index > 0 && !isMovingColumn}
+              canMoveRight={index < columns.length - 1 && !isMovingColumn}
+              onMoveLeft={() => onMoveColumn(column.column_id, -1)}
+              onMoveRight={() => onMoveColumn(column.column_id, 1)}
+            >
+              {renderColumnBody(column)}
+            </ColumnCard>
           </li>
         ))}
 

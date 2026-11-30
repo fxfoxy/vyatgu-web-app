@@ -54,6 +54,12 @@ const requestMessages: Record<string, string> = {
   'Unauthorized user': 'Сессия истекла. Войдите заново',
   'Board not found': 'Доска не найдена',
   'Board column not found': 'Колонка не найдена',
+  'Card not found': 'Карточка не найдена',
+  'Card column not found': 'Колонка для карточки не найдена',
+  'Invalid card order data': 'Не удалось применить новый порядок карточек',
+  'Too few columns on the board to make a move':
+    'Колонку нельзя сдвинуть: на доске меньше двух колонок',
+  'Moving column is already at the edge': 'Колонка уже у края',
 }
 
 export function formatRequestError(error: ApiError): string {

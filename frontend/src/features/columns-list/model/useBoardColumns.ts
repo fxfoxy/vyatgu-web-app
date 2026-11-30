@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApiError, formatRequestError } from '../../../shared/lib/api'
 import type { BoardColumn } from '../../../shared/types'
-import { getBoardColumns } from '../api'
+import { getBoardColumns, moveBoardColumn } from '../api'
 
 /** Максимальная позиция колонки на бэкенде (0..32 → 33 колонки). */
 const MAX_ORDINAL = 32
@@ -22,11 +22,45 @@ function findFreeOrdinal(columns: BoardColumn[]): number | null {
   return null
 }
 
+/** Оптимистичный своп ordinal_position колонки с соседней. */
+function swapWithNeighbor(
+  columns: BoardColumn[],
+  columnId: number,
+  direction: -1 | 1,
+): BoardColumn[] {
+  const sorted = [...columns].sort(byOrdinal)
+  const index = sorted.findIndex((column) => column.column_id === columnId)
+  const targetIndex = index + direction
+
+  if (index === -1 || targetIndex < 0 || targetIndex >= sorted.length) {
+    return columns
+  }
+
+  const currentOrdinal = sorted[index].ordinal_position
+  const targetOrdinal = sorted[targetIndex].ordinal_position
+
+  return sorted.map((column) => {
+    if (column.column_id === sorted[index].column_id) {
+      return { ...column, ordinal_position: targetOrdinal }
+    }
+    if (column.column_id === sorted[targetIndex].column_id) {
+      return { ...column, ordinal_position: currentOrdinal }
+    }
+    return column
+  })
+}
+
 export function useBoardColumns(boardId: number) {
   const [columns, setColumns] = useState<BoardColumn[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [reloadToken, setReloadToken] = useState(0)
+  const [isMovingColumn, setIsMovingColumn] = useState(false)
+
+  const columnsRef = useRef<BoardColumn[]>([])
+  useEffect(() => {
+    columnsRef.current = columns
+  }, [columns])
 
   useEffect(() => {
     let isCancelled = false
@@ -69,6 +103,43 @@ export function useBoardColumns(boardId: number) {
     setColumns((previous) => [...previous, column].sort(byOrdinal))
   }, [])
 
+  const updateColumn = useCallback((column: BoardColumn) => {
+    setColumns((previous) =>
+      previous.map((item) => (item.column_id === column.column_id ? column : item)),
+    )
+  }, [])
+
+  /**
+   * Сдвиг колонки: оптимистичный своп с соседней, при ошибке — откат
+   * к снапшоту (только если с тех пор состояние не менялось).
+   */
+  const moveColumn = useCallback(
+    (columnId: number, direction: -1 | 1) => {
+      if (isMovingColumn) {
+        return
+      }
+
+      const snapshot = columnsRef.current
+      const optimistic = swapWithNeighbor(snapshot, columnId, direction)
+      if (optimistic === snapshot) {
+        return
+      }
+
+      setColumns(optimistic)
+      setIsMovingColumn(true)
+
+      moveBoardColumn(boardId, columnId, direction)
+        .catch(() => {
+          // Откатываем, только если с тех пор список не пересобирали
+          setColumns((previous) => (previous === optimistic ? snapshot : previous))
+        })
+        .finally(() => {
+          setIsMovingColumn(false)
+        })
+    },
+    [boardId, isMovingColumn],
+  )
+
   const nextOrdinal = findFreeOrdinal(columns)
 
   return {
@@ -77,6 +148,9 @@ export function useBoardColumns(boardId: number) {
     error,
     reload,
     addColumn,
+    updateColumn,
+    moveColumn,
+    isMovingColumn,
     nextOrdinal,
     canAddColumn: nextOrdinal !== null,
   }
