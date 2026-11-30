@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
-import { useBoards } from '../../features/boards-list'
-import { Alert, Button } from '../../shared/ui'
+import { useBoards } from '@/features/boards-list'
+import { Alert, Button } from '@/shared/ui'
 import { BoardView } from './ui/BoardView'
 
 export function BoardPage() {

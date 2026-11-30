@@ -1,5 +1,4 @@
-import { request } from '../../shared/lib/api'
-import type { Board } from '../../shared/types'
+import { request, type Board } from '@/shared/api'
 
 /**
  * Список досок текущего пользователя.

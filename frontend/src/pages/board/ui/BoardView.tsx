@@ -1,12 +1,16 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { CardDeleteModal, CardModal, CardsList, useBoardCards } from '../../../features/cards'
-import { ColumnsList, useBoardColumns } from '../../../features/columns-list'
-import { CreateColumnModal } from '../../../features/create-column'
-import { DeleteBoardModal } from '../../../features/delete-board'
-import { EditBoardModal } from '../../../features/edit-board'
-import type { Board, BoardColumn, Card } from '../../../shared/types'
-import { Alert, Button } from '../../../shared/ui'
+import { useBoardCards } from '../model/useBoardCards'
+import { useBoardColumns } from '../model/useBoardColumns'
+import { CardDeleteModal } from './CardDeleteModal'
+import { CardModal } from './CardModal'
+import { CardsList } from './CardsList'
+import { ColumnsList } from './ColumnsList'
+import { CreateColumnModal } from './CreateColumnModal'
+import { DeleteBoardModal } from './DeleteBoardModal'
+import { EditBoardModal } from './EditBoardModal'
+import type { Board, BoardColumn, Card } from '@/shared/api'
+import { Alert, Button } from '@/shared/ui'
 
 type BoardViewProps = {
   board: Board

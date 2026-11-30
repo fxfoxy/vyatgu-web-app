@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
@@ -14,6 +15,11 @@ export default defineConfig(({ command, mode }) => {
     // Dev: приложение остаётся в корне — http://localhost:5173/
     base: command === 'build' ? '/dist/' : '/',
     plugins: [react(), tailwindcss()],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
     server: {
       port: 5173,
       proxy: {

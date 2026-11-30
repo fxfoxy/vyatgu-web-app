@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { BoardsList, useBoards } from '../../features/boards-list'
-import { CreateBoardModal } from '../../features/create-board'
-import { useAuth } from '../../shared/lib/auth'
-import { Button } from '../../shared/ui'
+import { BoardsList, useBoards } from '@/features/boards-list'
+import { useAuth } from '@/shared/auth'
+import { Button } from '@/shared/ui'
+import { CreateBoardModal } from './ui/CreateBoardModal'
 
 export function MainPage() {
   const { user } = useAuth()

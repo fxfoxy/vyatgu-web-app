@@ -1,10 +1,10 @@
 import { Route, Routes } from 'react-router'
-import { BoardPage } from '../pages/board'
-import { LoginPage } from '../pages/login'
-import { MainPage } from '../pages/main'
-import { NotFoundPage } from '../pages/not-found'
-import { RegisterPage } from '../pages/register'
-import { Header } from '../widgets/header'
+import { BoardPage } from '@/pages/board'
+import { LoginPage } from '@/pages/login'
+import { MainPage } from '@/pages/main'
+import { NotFoundPage } from '@/pages/not-found'
+import { RegisterPage } from '@/pages/register'
+import { Header } from './Header'
 import { RequireAuth } from './RequireAuth'
 
 export function App() {

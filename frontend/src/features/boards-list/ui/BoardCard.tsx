@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { Board } from '../../../shared/types'
+import type { Board } from '@/shared/api'
 
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric',

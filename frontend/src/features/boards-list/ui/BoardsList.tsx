@@ -1,5 +1,5 @@
-import type { Board } from '../../../shared/types'
-import { Alert, Button } from '../../../shared/ui'
+import type { Board } from '@/shared/api'
+import { Alert, Button } from '@/shared/ui'
 import { BoardCard } from './BoardCard'
 
 type BoardsListProps = {

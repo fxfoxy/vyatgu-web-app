@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ApiError, formatRequestError } from '../../../shared/lib/api'
-import type { Board } from '../../../shared/types'
+import { ApiError, formatRequestError, type Board } from '@/shared/api'
 import { getBoards } from '../api'
 
 export function useBoards() {
