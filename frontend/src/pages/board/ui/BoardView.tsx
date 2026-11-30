@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { DragDropContext, type DropResult } from '@hello-pangea/dnd'
+import { ArrowLeft } from 'lucide-react'
 import type { Board } from '@/entities/board'
 import { useBoardCards } from '@/entities/card'
 import type { Card } from '@/entities/card'
@@ -11,6 +13,7 @@ import { CardDeleteModal } from '@/features/delete-card'
 import { DeleteBoardModal } from '@/features/delete-board'
 import { EditCardModal } from '@/features/edit-card'
 import { EditBoardModal } from '@/features/edit-board'
+import { EditColumnModal } from '@/features/edit-column'
 import { Alert, Button } from '@/shared/ui'
 import { CardsList } from './CardsList'
 import { ColumnsList } from './ColumnsList'
@@ -29,6 +32,7 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
     error,
     reload,
     addColumn,
+    updateColumn,
     moveColumn,
     isMovingColumn,
     nextOrdinal,
@@ -41,11 +45,6 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
     reload: reloadCards,
     operationError,
     clearOperationError,
-    drag,
-    setDrag,
-    dropTarget,
-    setDropTarget,
-    clearDropTargetForColumn,
     moveCard,
     createCardInColumn,
     updateCard,
@@ -56,7 +55,8 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
   const [isEditingBoard, setIsEditingBoard] = useState(false)
   const [isDeletingBoard, setIsDeletingBoard] = useState(false)
 
-  // Модалки карточек: создание (для какой колонки) / редактирование / удаление
+  // Модалки колонок и карточек
+  const [editingColumn, setEditingColumn] = useState<BoardColumn | null>(null)
   const [creatingForColumn, setCreatingForColumn] = useState<BoardColumn | null>(null)
   const [editingCard, setEditingCard] = useState<Card | null>(null)
   const [deletingCard, setDeletingCard] = useState<Card | null>(null)
@@ -66,12 +66,31 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
     setIsCreatingColumn(false)
   }
 
+  /** Нативная сортировка карточек: библиотека отдаёт source/destination в терминах индексов. */
+  const handleDragEnd = (result: DropResult) => {
+    const { source, destination, draggableId } = result
+
+    if (!destination) {
+      return
+    }
+
+    if (source.droppableId === destination.droppableId && source.index === destination.index) {
+      return
+    }
+
+    moveCard(Number(draggableId), Number(destination.droppableId), destination.index)
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
-          <Link to="/" className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
-            ← Мои доски
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700"
+          >
+            <ArrowLeft size={16} aria-hidden />
+            Мои доски
           </Link>
           <h1 className="text-2xl font-semibold break-words text-slate-900">{board.title}</h1>
         </div>
@@ -118,37 +137,28 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
         </div>
       )}
 
-      <ColumnsList
-        columns={columns}
-        isLoading={isLoading}
-        error={error}
-        canAddColumn={canAddColumn}
-        isMovingColumn={isMovingColumn}
-        onRetry={reload}
-        onCreate={() => setIsCreatingColumn(true)}
-        onMoveColumn={moveColumn}
-        renderColumnBody={(column) => (
-          <CardsList
-            column={column}
-            cards={cardsByColumn[column.column_id] ?? []}
-            drag={drag}
-            dropTarget={dropTarget}
-            onAddCard={() => setCreatingForColumn(column)}
-            onEditCard={setEditingCard}
-            onDeleteCard={setDeletingCard}
-            onCardDragStart={(cardId, columnId) =>
-              setDrag({ card_id: cardId, column_id: columnId })
-            }
-            onCardDragEnd={() => {
-              setDrag(null)
-              setDropTarget(null)
-            }}
-            onCardDragOver={(columnId, index) => setDropTarget({ column_id: columnId, index })}
-            onCardDragLeave={clearDropTargetForColumn}
-            onCardDrop={(cardId, columnId, index) => moveCard(cardId, columnId, index)}
-          />
-        )}
-      />
+      <DragDropContext onDragEnd={handleDragEnd}>
+        <ColumnsList
+          columns={columns}
+          isLoading={isLoading}
+          error={error}
+          canAddColumn={canAddColumn}
+          isMovingColumn={isMovingColumn}
+          onRetry={reload}
+          onCreate={() => setIsCreatingColumn(true)}
+          onMoveColumn={moveColumn}
+          onEditColumn={setEditingColumn}
+          renderColumnBody={(column) => (
+            <CardsList
+              column={column}
+              cards={cardsByColumn[column.column_id] ?? []}
+              onAddCard={() => setCreatingForColumn(column)}
+              onEditCard={setEditingCard}
+              onDeleteCard={setDeletingCard}
+            />
+          )}
+        />
+      </DragDropContext>
 
       <CreateColumnModal
         isOpen={isCreatingColumn}
@@ -156,6 +166,17 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
         ordinalPosition={nextOrdinal ?? 0}
         onClose={() => setIsCreatingColumn(false)}
         onCreated={handleColumnCreated}
+      />
+
+      <EditColumnModal
+        isOpen={editingColumn !== null}
+        boardId={board.board_id}
+        column={editingColumn}
+        onClose={() => setEditingColumn(null)}
+        onUpdated={(column) => {
+          updateColumn(column)
+          setEditingColumn(null)
+        }}
       />
 
       <EditBoardModal

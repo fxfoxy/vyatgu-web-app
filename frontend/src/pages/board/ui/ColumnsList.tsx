@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Plus } from 'lucide-react'
 import type { BoardColumn } from '@/entities/column'
 import { Alert, Button } from '@/shared/ui'
 import { ColumnCard } from '@/entities/column'
@@ -13,6 +14,7 @@ type ColumnsListProps = {
   onRetry: () => void
   onCreate: () => void
   onMoveColumn: (columnId: number, direction: -1 | 1) => void
+  onEditColumn: (column: BoardColumn) => void
   /** Тело колонки (карточки) — композиция на стороне страницы. */
   renderColumnBody: (column: BoardColumn) => ReactNode
 }
@@ -26,6 +28,7 @@ export function ColumnsList({
   onRetry,
   onCreate,
   onMoveColumn,
+  onEditColumn,
   renderColumnBody,
 }: ColumnsListProps) {
   if (isLoading) {
@@ -73,6 +76,7 @@ export function ColumnsList({
               canMoveRight={index < columns.length - 1 && !isMovingColumn}
               onMoveLeft={() => onMoveColumn(column.column_id, -1)}
               onMoveRight={() => onMoveColumn(column.column_id, 1)}
+              onEdit={() => onEditColumn(column)}
             >
               {renderColumnBody(column)}
             </ColumnCard>
@@ -84,9 +88,9 @@ export function ColumnsList({
             <button
               type="button"
               onClick={onCreate}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white/60 px-3 py-4 text-sm font-medium text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white/60 px-3 py-4 text-sm font-medium text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
-              <span aria-hidden>+</span> Добавить колонку
+              <Plus size={16} aria-hidden /> Добавить колонку
             </button>
           ) : (
             <p className="rounded-lg border border-dashed border-slate-300 bg-white/60 px-3 py-4 text-center text-sm text-slate-500">

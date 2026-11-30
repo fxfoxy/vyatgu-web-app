@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { useEffect, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
 
@@ -74,7 +75,7 @@ export function Modal({ isOpen, title, onClose, children }: ModalProps) {
           aria-label="Закрыть"
           className="grid size-8 place-items-center rounded-md text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          ×
+          <X size={18} aria-hidden />
         </button>
       </div>
 

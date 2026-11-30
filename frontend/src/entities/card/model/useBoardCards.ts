@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, formatRequestError } from '@/shared/api'
-import type { Card, CardDragState, CardDropTarget } from './types'
+import type { Card } from './types'
 import {
   createCard,
   deleteCard,
@@ -61,8 +61,6 @@ export function useBoardCards(boardId: number) {
   const [error, setError] = useState('')
   const [reloadToken, setReloadToken] = useState(0)
   const [operationError, setOperationError] = useState('')
-  const [drag, setDrag] = useState<CardDragState | null>(null)
-  const [dropTarget, setDropTarget] = useState<CardDropTarget | null>(null)
 
   const cardsRef = useRef<Card[]>([])
   useEffect(() => {
@@ -222,9 +220,6 @@ export function useBoardCards(boardId: number) {
       const snapshot = cardsRef.current
       const card = snapshot.find((item) => item.card_id === cardId)
 
-      setDrag(null)
-      setDropTarget(null)
-
       if (!card) {
         return
       }
@@ -320,7 +315,6 @@ export function useBoardCards(boardId: number) {
 
   /**
    * Переупорядочивает карточки внутри колонки без смены колонки.
-   * Публичная точка для будущих кнопок «вверх/вниз».
    */
   const reorderCards = useCallback(
     (columnId: number, orderedCardIds: number[]): void => {
@@ -371,26 +365,6 @@ export function useBoardCards(boardId: number) {
     [boardId],
   )
 
-  /** Сбрасывает подсветку drop-зоны при уходе курсора из колонки. */
-  const clearDropTargetForColumn = useCallback((columnId: number) => {
-    setDropTarget((previous) => (previous && previous.column_id === columnId ? null : previous))
-  }, [])
-
-  /**
-   * Публичный сеттер drop-цели. Событие dragover летит несколько раз
-   * в секунду — пропускаем перерисовку, пока цель не изменилась.
-   */
-  const updateDropTarget = useCallback((next: CardDropTarget | null) => {
-    setDropTarget((previous) =>
-      previous !== null &&
-      next !== null &&
-      previous.column_id === next.column_id &&
-      previous.index === next.index
-        ? previous
-        : next,
-    )
-  }, [])
-
   return {
     cards,
     cardsByColumn,
@@ -399,11 +373,6 @@ export function useBoardCards(boardId: number) {
     operationError,
     clearOperationError,
     reload,
-    drag,
-    setDrag,
-    dropTarget,
-    setDropTarget: updateDropTarget,
-    clearDropTargetForColumn,
     createCardInColumn,
     updateCard,
     removeCard,

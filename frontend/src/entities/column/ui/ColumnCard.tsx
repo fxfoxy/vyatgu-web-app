@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ChevronLeft, ChevronRight, Pencil } from 'lucide-react'
 import type { BoardColumn } from '../model/types'
 
 type ColumnCardProps = {
@@ -8,12 +9,13 @@ type ColumnCardProps = {
   canMoveRight: boolean
   onMoveLeft: () => void
   onMoveRight: () => void
+  onEdit: () => void
   /** Тело колонки — карточки (собирается на странице). */
   children?: ReactNode
 }
 
-const arrowButtonClasses =
-  'grid size-6 shrink-0 place-items-center rounded text-base leading-none text-slate-500 transition hover:bg-slate-200 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent'
+const buttonClasses =
+  'grid size-6 shrink-0 place-items-center rounded text-slate-500 transition hover:bg-slate-200 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent'
 
 export function ColumnCard({
   column,
@@ -21,6 +23,7 @@ export function ColumnCard({
   canMoveRight,
   onMoveLeft,
   onMoveRight,
+  onEdit,
   children,
 }: ColumnCardProps) {
   return (
@@ -40,21 +43,29 @@ export function ColumnCard({
         <div className="flex shrink-0 gap-0.5">
           <button
             type="button"
+            onClick={onEdit}
+            aria-label={`Редактировать колонку «${column.title}»`}
+            className={buttonClasses}
+          >
+            <Pencil size={14} aria-hidden />
+          </button>
+          <button
+            type="button"
             onClick={onMoveLeft}
             disabled={!canMoveLeft}
             aria-label={`Сдвинуть колонку «${column.title}» влево`}
-            className={arrowButtonClasses}
+            className={buttonClasses}
           >
-            ‹
+            <ChevronLeft size={16} aria-hidden />
           </button>
           <button
             type="button"
             onClick={onMoveRight}
             disabled={!canMoveRight}
             aria-label={`Сдвинуть колонку «${column.title}» вправо`}
-            className={arrowButtonClasses}
+            className={buttonClasses}
           >
-            ›
+            <ChevronRight size={16} aria-hidden />
           </button>
         </div>
       </header>

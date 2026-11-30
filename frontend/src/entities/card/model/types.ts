@@ -16,19 +16,3 @@ export type Card = {
   created_datetime: string
   updated_datetime: string | null
 }
-
-/**
- * Что сейчас перетаскивается (drag-and-drop карточек).
- */
-export type CardDragState = {
-  card_id: number
-  column_id: number
-}
-
-/**
- * Куда перетащили: индекс вставки в колонке.
- */
-export type CardDropTarget = {
-  column_id: number
-  index: number
-}
