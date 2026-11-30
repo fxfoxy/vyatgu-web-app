@@ -1,4 +1,4 @@
-import type { BoardColumn } from '@/entities/column'
+import { COLUMN_TITLE_MAX_LENGTH, type BoardColumn } from '@/entities/column'
 import { Alert, Button, ColorSwitchPicker, Input } from '@/shared/ui'
 import { useCreateColumnForm } from '../model/useCreateColumnForm'
 
@@ -29,7 +29,7 @@ export function CreateColumnForm({
         onChange={(_, value) => setTitle(value)}
         error={errors.title}
         placeholder="Например, В работе"
-        maxLength={255}
+        maxLength={COLUMN_TITLE_MAX_LENGTH}
         autoFocus
       />
 

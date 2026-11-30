@@ -1,4 +1,4 @@
-import type { Board } from '@/entities/board'
+import { BOARD_TITLE_MAX_LENGTH, type Board } from '@/entities/board'
 import { Alert, Button, Input } from '@/shared/ui'
 import { useCreateBoardForm } from '../model/useCreateBoardForm'
 
@@ -22,7 +22,7 @@ export function CreateBoardForm({ onCreated, onCancel }: CreateBoardFormProps) {
         onChange={(_, value) => setTitle(value)}
         error={errors.title}
         placeholder="Например, Учёба"
-        maxLength={255}
+        maxLength={BOARD_TITLE_MAX_LENGTH}
         autoFocus
       />
 

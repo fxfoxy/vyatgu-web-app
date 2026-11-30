@@ -10,6 +10,8 @@ type TextAreaProps = {
   rows?: number
   /** Сфокусировать поле при открытии, например в модальном окне. */
   autoFocus?: boolean
+  /** Максимальная длина в символах — как на бэкенде. */
+  maxLength?: number
   /** Текст ошибки под полем — сюда попадают parameter_errors с бэкенда. */
   error?: string
 }
@@ -28,6 +30,7 @@ export function TextArea({
   placeholder,
   rows = 4,
   autoFocus,
+  maxLength,
   error,
 }: TextAreaProps) {
   const id = useId()
@@ -46,6 +49,7 @@ export function TextArea({
         value={value}
         placeholder={placeholder}
         autoFocus={autoFocus}
+        maxLength={maxLength}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         onChange={(event) => onChange(name, event.target.value)}

@@ -1,3 +1,5 @@
+export { COLUMN_TITLE_MAX_LENGTH, toColumnPayload, validateColumnForm } from './model/validation'
+export type { ColumnFormValues, ColumnPayload } from './model/validation'
 export { useBoardColumns } from './model/useBoardColumns'
-export { ColumnCard } from './ui/ColumnCard'
 export type { BoardColumn } from './model/types'
+export { ColumnCard } from './ui/ColumnCard'

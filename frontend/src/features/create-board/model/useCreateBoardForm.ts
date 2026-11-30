@@ -1,18 +1,18 @@
 import { useBoardForm } from '@/shared/lib/form'
-import { fieldError, validateBoardTitle } from '@/shared/lib/validation'
-import type { Board } from '@/entities/board'
+import {
+  toBoardPayload,
+  validateBoardForm,
+  type Board,
+  type BoardFormValues,
+} from '@/entities/board'
 import { createBoard } from '../api'
 
-type CreateBoardFormValues = {
-  title: string
-}
-
 export function useCreateBoardForm(onCreated: (board: Board) => void) {
-  const { setValue, ...form } = useBoardForm<CreateBoardFormValues>({
+  const { setValue, ...form } = useBoardForm<BoardFormValues>({
     initialValues: { title: '' },
-    validate: (values) => fieldError('title', validateBoardTitle(values.title)),
+    validate: validateBoardForm,
     onSubmit: async (values) => {
-      onCreated(await createBoard({ title: values.title.trim() }))
+      onCreated(await createBoard(toBoardPayload(values)))
     },
   })
 

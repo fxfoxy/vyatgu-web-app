@@ -1,7 +1,8 @@
 import { fieldError, validateRequiredText } from '@/shared/lib/validation'
 
 export const CARD_TITLE_MAX_LENGTH = 255
-export const CARD_CONTENT_MAX_LENGTH = 32767
+/** Совпадает с ограничением StringParameter на бэкенде (10240). */
+export const CARD_CONTENT_MAX_LENGTH = 10240
 
 /** Значения формы карточки: поля — строками, color — из палитры. */
 export type CardFormValues = {

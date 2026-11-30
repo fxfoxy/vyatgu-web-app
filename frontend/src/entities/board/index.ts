@@ -1,3 +1,5 @@
+export { BOARD_TITLE_MAX_LENGTH, toBoardPayload, validateBoardForm } from './model/validation'
+export type { BoardFormValues, BoardPayload } from './model/validation'
 export { useBoards } from './model/useBoards'
-export { BoardCard } from './ui/BoardCard'
 export type { Board } from './model/types'
+export { BoardCard } from './ui/BoardCard'

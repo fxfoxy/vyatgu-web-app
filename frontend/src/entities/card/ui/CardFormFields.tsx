@@ -1,5 +1,9 @@
 import { ColorSwitchPicker, Input, TextArea } from '@/shared/ui'
-import type { CardFormValues } from '../model/validation'
+import {
+  CARD_CONTENT_MAX_LENGTH,
+  CARD_TITLE_MAX_LENGTH,
+  type CardFormValues,
+} from '../model/validation'
 
 type CardFormFieldsProps = {
   values: CardFormValues
@@ -29,7 +33,7 @@ export function CardFormFields({
         onChange={(_, value) => onTitleChange(value)}
         error={errors.title}
         placeholder="Например, Написать отчёт"
-        maxLength={255}
+        maxLength={CARD_TITLE_MAX_LENGTH}
         autoFocus
       />
 
@@ -41,6 +45,7 @@ export function CardFormFields({
         error={errors.content}
         placeholder="Дополнительные детали (необязательно)"
         rows={5}
+        maxLength={CARD_CONTENT_MAX_LENGTH}
       />
 
       <ColorSwitchPicker value={values.color} onChange={onColorChange} error={errors.color} />
