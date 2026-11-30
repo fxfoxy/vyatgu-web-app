@@ -39,7 +39,7 @@ function swapWithNeighbor(
   const currentOrdinal = sorted[index].ordinal_position
   const targetOrdinal = sorted[targetIndex].ordinal_position
 
-  return sorted.map((column) => {
+  const swapped = sorted.map((column) => {
     if (column.column_id === sorted[index].column_id) {
       return { ...column, ordinal_position: targetOrdinal }
     }
@@ -48,6 +48,9 @@ function swapWithNeighbor(
     }
     return column
   })
+
+  // ordinal_position поменялись местами — возвращаем список в новом порядке
+  return swapped.sort(byOrdinal)
 }
 
 export function useBoardColumns(boardId: number) {
