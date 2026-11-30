@@ -123,11 +123,12 @@ export function useBoardCards(boardId: number) {
       input: { title: string; content: string | null; color: string | null },
     ): Promise<Card> => {
       const snapshot = cardsRef.current
+      const sortIndex = nextSortIndex(snapshot, columnId)
       const optimisticCard: Card = {
         card_id: TEMPORARY_CARD_ID,
         board_id: boardId,
         column_id: columnId,
-        sort_index: nextSortIndex(snapshot, columnId),
+        sort_index: sortIndex,
         title: input.title,
         content: input.content,
         color: input.color,
@@ -144,6 +145,7 @@ export function useBoardCards(boardId: number) {
         const created = await createCard({
           board_id: boardId,
           column_id: columnId,
+          sort_index: sortIndex,
           ...input,
         })
         setCards((previous) =>
@@ -272,12 +274,17 @@ export function useBoardCards(boardId: number) {
           await orderColumnCards({
             board_id: boardId,
             column_id: sourceColumnId,
-            cards: orderPayload(newTargetList),
+            cards_order: orderPayload(newTargetList),
           })
           return
         }
 
-        await moveCardToColumn(cardId, boardId, targetColumnId)
+        await moveCardToColumn(
+          cardId,
+          boardId,
+          targetColumnId,
+          nextSortIndex(targetList, targetColumnId),
+        )
 
         const orderRequests: Promise<void>[] = []
         if (newSourceList.length > 0) {
@@ -285,7 +292,7 @@ export function useBoardCards(boardId: number) {
             orderColumnCards({
               board_id: boardId,
               column_id: sourceColumnId,
-              cards: orderPayload(newSourceList),
+              cards_order: orderPayload(newSourceList),
             }),
           )
         }
@@ -293,7 +300,7 @@ export function useBoardCards(boardId: number) {
           orderColumnCards({
             board_id: boardId,
             column_id: targetColumnId,
-            cards: orderPayload(newTargetList),
+            cards_order: orderPayload(newTargetList),
           }),
         )
         await Promise.all(orderRequests)
@@ -351,7 +358,7 @@ export function useBoardCards(boardId: number) {
       void orderColumnCards({
         board_id: boardId,
         column_id: columnId,
-        cards: orderPayload(reordered),
+        cards_order: orderPayload(reordered),
       }).catch((requestError: unknown) => {
         setCards((previous) => (previous === optimistic ? snapshot : previous))
         setOperationError(

@@ -15,6 +15,8 @@ export async function getCards(boardId: number): Promise<Card[]> {
 export type CreateCardInput = {
   board_id: number
   column_id: number
+  /** Свободная позиция в колонке: max(sort_index) + 1. */
+  sort_index: number
   title: string
   /** null — без описания. */
   content: string | null
@@ -37,6 +39,8 @@ export type EditCardInput = {
   color?: string | null
   /** Новая колонка — перенос карточки между колонками. */
   column_id?: number
+  /** Свободная позиция в новой колонке — обязательна для переноса. */
+  sort_index?: number
 }
 
 export async function editCard(input: EditCardInput): Promise<Card> {
@@ -56,8 +60,8 @@ export async function deleteCard(cardId: number, boardId: number): Promise<void>
 export type OrderColumnCardsInput = {
   board_id: number
   column_id: number
-  /** Все карточки колонки с новыми индексами: { "<card_id>": <sort_index> }. */
-  cards: Record<string, number>
+  /** Новые индексы всех карточек колонки: { "<card_id>": <sort_index> }. */
+  cards_order: Record<string, number>
 }
 
 export async function orderColumnCards(input: OrderColumnCardsInput): Promise<void> {
@@ -67,11 +71,17 @@ export async function orderColumnCards(input: OrderColumnCardsInput): Promise<vo
   })
 }
 
-/** Перенос карточки в другую колонку (edit-card с новым column_id). */
+/** Перенос карточки в другую колонку: edit-card с column_id и свободным sort_index. */
 export async function moveCardToColumn(
   cardId: number,
   boardId: number,
   columnId: number,
+  sortIndex: number,
 ): Promise<Card> {
-  return editCard({ card_id: cardId, board_id: boardId, column_id: columnId })
+  return editCard({
+    card_id: cardId,
+    board_id: boardId,
+    column_id: columnId,
+    sort_index: sortIndex,
+  })
 }
