@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
-import { ApiError, formatParameterErrors, formatRequestError } from '../../api'
+import { ApiError, formatParameterErrors, formatRequestError } from '@/shared/api'
 
 export type BoardFormErrors = Record<string, string>
 

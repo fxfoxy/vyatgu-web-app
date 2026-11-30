@@ -1,6 +1,7 @@
 import type { DragEvent } from 'react'
-import type { BoardColumn, Card, CardDragState, CardDropTarget } from '@/shared/api'
-import { CardItem } from './CardItem'
+import type { BoardColumn } from '@/entities/column'
+import type { Card, CardDragState, CardDropTarget } from '@/entities/card'
+import { CardItem } from '@/entities/card'
 
 type CardsListProps = {
   column: BoardColumn

@@ -1,16 +1,19 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { useBoardCards } from '../model/useBoardCards'
-import { useBoardColumns } from '../model/useBoardColumns'
-import { CardDeleteModal } from './CardDeleteModal'
-import { CardModal } from './CardModal'
+import type { Board } from '@/entities/board'
+import { useBoardCards } from '@/entities/card'
+import type { Card } from '@/entities/card'
+import { useBoardColumns } from '@/entities/column'
+import type { BoardColumn } from '@/entities/column'
+import { CreateCardModal } from '@/features/create-card'
+import { CreateColumnModal } from '@/features/create-column'
+import { CardDeleteModal } from '@/features/delete-card'
+import { DeleteBoardModal } from '@/features/delete-board'
+import { EditCardModal } from '@/features/edit-card'
+import { EditBoardModal } from '@/features/edit-board'
+import { Alert, Button } from '@/shared/ui'
 import { CardsList } from './CardsList'
 import { ColumnsList } from './ColumnsList'
-import { CreateColumnModal } from './CreateColumnModal'
-import { DeleteBoardModal } from './DeleteBoardModal'
-import { EditBoardModal } from './EditBoardModal'
-import type { Board, BoardColumn, Card } from '@/shared/api'
-import { Alert, Button } from '@/shared/ui'
 
 type BoardViewProps = {
   board: Board
@@ -175,17 +178,19 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
         }}
       />
 
-      <CardModal
-        isOpen={creatingForColumn !== null || editingCard !== null}
+      <CreateCardModal
+        isOpen={creatingForColumn !== null}
         column={creatingForColumn}
-        card={editingCard}
         createCardInColumn={createCardInColumn}
-        updateCard={updateCard}
-        onClose={() => {
-          setCreatingForColumn(null)
-          setEditingCard(null)
-        }}
+        onClose={() => setCreatingForColumn(null)}
         onCreated={() => setCreatingForColumn(null)}
+      />
+
+      <EditCardModal
+        isOpen={editingCard !== null}
+        card={editingCard}
+        updateCard={updateCard}
+        onClose={() => setEditingCard(null)}
         onUpdated={() => setEditingCard(null)}
       />
 

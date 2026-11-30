@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router'
-import { useAuth } from '@/shared/auth'
+import { useAuth } from '@/shared/lib/auth'
 
 /**
  * Защищённые маршруты: пока грузим user — «Загрузка…», гость — на /login.

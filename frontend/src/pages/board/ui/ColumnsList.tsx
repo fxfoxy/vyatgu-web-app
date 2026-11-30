@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import type { BoardColumn } from '@/shared/api'
+import type { BoardColumn } from '@/entities/column'
 import { Alert, Button } from '@/shared/ui'
-import { ColumnCard } from './ColumnCard'
+import { ColumnCard } from '@/entities/column'
 
 type ColumnsListProps = {
   columns: BoardColumn[]
