@@ -3,12 +3,13 @@ import type { Card } from './model/types'
 
 /**
  * Карточки доски (без архивных).
+ * Бэкенд отдаёт их под ключом board_cards, как и board_columns.
  */
 export async function getCards(boardId: number): Promise<Card[]> {
-  const data = await request<{ cards: Card[] }>('/api/frontend/cards', {
+  const data = await request<{ board_cards: Card[] }>('/api/frontend/cards', {
     query: { board_id: boardId },
   })
-  return data.cards
+  return data.board_cards ?? []
 }
 
 export type CreateCardInput = {
