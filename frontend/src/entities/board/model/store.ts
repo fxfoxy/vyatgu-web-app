@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
 import { ApiError, formatRequestError } from '@/shared/api'
+import { createRequestGuard } from '@/shared/lib/request-guard'
 
 import { getBoards } from '../api'
 import type { Board } from './types'
@@ -20,27 +21,26 @@ type BoardStore = {
   reset: () => void
 }
 
-/** Токен последнего запроса: ответы устаревших запросов игнорируем. */
-let requestId = 0
+const requestGuard = createRequestGuard()
 
 export const useBoardStore = create<BoardStore>((set, get) => {
   const fetchBoards = async () => {
-    const currentRequest = ++requestId
+    const isCurrent = requestGuard.start()
     set({ isLoading: true, error: '' })
 
     try {
       const boards = await getBoards()
-      if (currentRequest === requestId) {
+      if (isCurrent()) {
         set({ boards, hasLoaded: true })
       }
     } catch (requestError) {
-      if (currentRequest === requestId) {
+      if (isCurrent()) {
         set({
           error: requestError instanceof ApiError ? formatRequestError(requestError) : LOAD_ERROR,
         })
       }
     } finally {
-      if (currentRequest === requestId) {
+      if (isCurrent()) {
         set({ isLoading: false })
       }
     }
@@ -68,7 +68,7 @@ export const useBoardStore = create<BoardStore>((set, get) => {
         boards: state.boards.filter((item) => item.board_id !== boardId),
       })),
     reset: () => {
-      requestId += 1
+      requestGuard.invalidate()
       set({ boards: [], isLoading: false, hasLoaded: false, error: '' })
     },
   }

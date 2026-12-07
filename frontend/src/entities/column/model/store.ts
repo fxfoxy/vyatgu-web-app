@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
 import { ApiError, formatRequestError } from '@/shared/api'
+import { createRequestGuard } from '@/shared/lib/request-guard'
 
 import { getBoardColumns, moveBoardColumn } from '../api'
 import { byOrdinal, swapWithNeighbor } from './ordering'
@@ -23,17 +24,11 @@ type ColumnStore = {
   reset: () => void
 }
 
-const requestIds = new Map<number, number>()
-
-function nextRequestId(boardId: number): number {
-  const id = (requestIds.get(boardId) ?? 0) + 1
-  requestIds.set(boardId, id)
-  return id
-}
+const requestGuard = createRequestGuard()
 
 export const useColumnStore = create<ColumnStore>((set, get) => {
   const fetchColumns = async (boardId: number) => {
-    const currentRequest = nextRequestId(boardId)
+    const isCurrent = requestGuard.start(boardId)
     set((state) => ({
       isLoadingByBoard: { ...state.isLoadingByBoard, [boardId]: true },
       errorByBoard: { ...state.errorByBoard, [boardId]: '' },
@@ -41,7 +36,7 @@ export const useColumnStore = create<ColumnStore>((set, get) => {
 
     try {
       const columns = await getBoardColumns(boardId)
-      if (requestIds.get(boardId) !== currentRequest) {
+      if (!isCurrent()) {
         return
       }
       set((state) => ({
@@ -49,7 +44,7 @@ export const useColumnStore = create<ColumnStore>((set, get) => {
         loadedBoards: { ...state.loadedBoards, [boardId]: true },
       }))
     } catch (requestError) {
-      if (requestIds.get(boardId) !== currentRequest) {
+      if (!isCurrent()) {
         return
       }
       set((state) => ({
@@ -60,7 +55,7 @@ export const useColumnStore = create<ColumnStore>((set, get) => {
         },
       }))
     } finally {
-      if (requestIds.get(boardId) === currentRequest) {
+      if (isCurrent()) {
         set((state) => ({
           isLoadingByBoard: { ...state.isLoadingByBoard, [boardId]: false },
         }))
@@ -134,7 +129,7 @@ export const useColumnStore = create<ColumnStore>((set, get) => {
         })
     },
     clearBoard: (boardId) => {
-      requestIds.delete(boardId)
+      requestGuard.invalidate(boardId)
       set((state) => {
         const columnsByBoard = { ...state.columnsByBoard }
         const isLoadingByBoard = { ...state.isLoadingByBoard }
@@ -148,7 +143,7 @@ export const useColumnStore = create<ColumnStore>((set, get) => {
       })
     },
     reset: () => {
-      requestIds.clear()
+      requestGuard.invalidateAll()
       set({
         columnsByBoard: {},
         isLoadingByBoard: {},
