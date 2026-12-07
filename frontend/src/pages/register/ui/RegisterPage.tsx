@@ -1,4 +1,5 @@
 import { Navigate, useNavigate } from 'react-router'
+
 import { RegisterForm } from '@/features/register'
 import { useAuth } from '@/shared/lib/auth'
 

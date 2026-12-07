@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+
 import { DragDropContext, type DropResult } from '@hello-pangea/dnd'
 import { ArrowLeft } from 'lucide-react'
+
 import type { Board } from '@/entities/board'
 import { useBoardCards } from '@/entities/card'
 import type { Card } from '@/entities/card'
@@ -9,12 +11,13 @@ import { useBoardColumns } from '@/entities/column'
 import type { BoardColumn } from '@/entities/column'
 import { CreateCardModal } from '@/features/create-card'
 import { CreateColumnModal } from '@/features/create-column'
-import { CardDeleteModal } from '@/features/delete-card'
 import { DeleteBoardModal } from '@/features/delete-board'
-import { EditCardModal } from '@/features/edit-card'
+import { CardDeleteModal } from '@/features/delete-card'
 import { EditBoardModal } from '@/features/edit-board'
+import { EditCardModal } from '@/features/edit-card'
 import { EditColumnModal } from '@/features/edit-column'
 import { Alert, Button } from '@/shared/ui'
+
 import { CardsList } from './CardsList'
 import { ColumnsList } from './ColumnsList'
 

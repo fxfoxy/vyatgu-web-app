@@ -1,5 +1,5 @@
-import { request } from '@/shared/api'
 import type { BoardColumn } from '@/entities/column'
+import { request } from '@/shared/api'
 
 export type EditColumnInput = {
   board_id: number

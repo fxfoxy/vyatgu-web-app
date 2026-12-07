@@ -1,4 +1,5 @@
 import { Navigate, Outlet } from 'react-router'
+
 import { useAuth } from '@/shared/lib/auth'
 
 /**

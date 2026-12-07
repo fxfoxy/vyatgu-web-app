@@ -1,5 +1,6 @@
 import type { Board } from '@/entities/board'
 import { Alert, Button, Modal } from '@/shared/ui'
+
 import { useDeleteBoard } from '../model/useDeleteBoard'
 
 type DeleteBoardModalProps = {

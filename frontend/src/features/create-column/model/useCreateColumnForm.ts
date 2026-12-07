@@ -1,10 +1,11 @@
-import { useBoardForm } from '@/shared/lib/form'
 import {
   toColumnPayload,
   validateColumnForm,
   type BoardColumn,
   type ColumnFormValues,
 } from '@/entities/column'
+import { useBoardForm } from '@/shared/lib/form'
+
 import { createColumn } from '../api'
 
 type CreateColumnOptions = {

@@ -1,10 +1,11 @@
-import { useBoardForm } from '@/shared/lib/form'
 import {
   toBoardPayload,
   validateBoardForm,
   type Board,
   type BoardFormValues,
 } from '@/entities/board'
+import { useBoardForm } from '@/shared/lib/form'
+
 import { createBoard } from '../api'
 
 export function useCreateBoardForm(onCreated: (board: Board) => void) {

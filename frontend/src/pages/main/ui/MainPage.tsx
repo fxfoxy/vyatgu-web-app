@@ -1,9 +1,10 @@
 import { useState } from 'react'
+
 import { useBoards } from '@/entities/board'
-import { BoardsList } from '@/widgets/boards-list'
 import { CreateBoardModal } from '@/features/create-board'
 import { useAuth } from '@/shared/lib/auth'
 import { Button } from '@/shared/ui'
+import { BoardsList } from '@/widgets/boards-list'
 
 export function MainPage() {
   const { user } = useAuth()

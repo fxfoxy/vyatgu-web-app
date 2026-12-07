@@ -1,5 +1,6 @@
 import type { Card } from '@/entities/card'
 import { Alert, Button, Modal } from '@/shared/ui'
+
 import { useCardDelete } from '../model/useCardDelete'
 
 type CardDeleteModalProps = {

@@ -1,4 +1,5 @@
 import { request } from '@/shared/api'
+
 import type { BoardColumn } from './model/types'
 
 /**

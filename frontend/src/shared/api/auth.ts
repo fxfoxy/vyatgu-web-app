@@ -1,6 +1,6 @@
-import type { User } from './user'
 import { request } from './api'
 import type { ApiSuccess } from './types'
+import type { User } from './user'
 
 /**
  * Получаем пользователя из ответа API

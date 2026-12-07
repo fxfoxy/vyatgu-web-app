@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Route, Routes } from 'react-router'
+
 import { useBoardStore } from '@/entities/board'
 import { useCardStore } from '@/entities/card'
 import { useColumnStore } from '@/entities/column'
@@ -10,6 +11,7 @@ import { NotFoundPage } from '@/pages/not-found'
 import { RegisterPage } from '@/pages/register'
 import { useAuth } from '@/shared/lib/auth'
 import { Header } from '@/widgets/header'
+
 import { RequireAuth } from './RequireAuth'
 
 export function App() {

@@ -1,5 +1,6 @@
-import { Pencil, Trash2 } from 'lucide-react'
 import { Draggable } from '@hello-pangea/dnd'
+import { Pencil, Trash2 } from 'lucide-react'
+
 import type { Card } from '../model/types'
 
 type CardItemProps = {

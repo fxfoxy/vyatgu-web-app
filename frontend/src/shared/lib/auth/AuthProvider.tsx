@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+
 import type { User } from '@/shared/api'
 import {
-  getCurrentUser,
   login as apiLogin,
   logout as apiLogout,
   register as apiRegister,
+  getCurrentUser,
 } from '@/shared/api'
+
 import { AuthContext } from './auth-context'
 import type { AuthContextValue } from './auth-context'
 

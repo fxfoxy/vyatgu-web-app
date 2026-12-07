@@ -1,5 +1,5 @@
-import { request } from '@/shared/api'
 import type { Board } from '@/entities/board'
+import { request } from '@/shared/api'
 
 export type EditBoardInput = {
   board_id: number

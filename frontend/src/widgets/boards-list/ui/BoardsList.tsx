@@ -1,6 +1,6 @@
 import type { Board } from '@/entities/board'
-import { Alert, Button } from '@/shared/ui'
 import { BoardCard } from '@/entities/board'
+import { Alert, Button } from '@/shared/ui'
 
 type BoardsListProps = {
   boards: Board[]

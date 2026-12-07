@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
+
 import { useShallow } from 'zustand/react/shallow'
+
 import { useBoardStore } from './store'
 
 export function useBoards() {

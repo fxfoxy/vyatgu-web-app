@@ -1,6 +1,7 @@
 import { CardFormFields, type Card, type CardPayload } from '@/entities/card'
 import type { BoardColumn } from '@/entities/column'
 import { Alert, Button, Modal } from '@/shared/ui'
+
 import { useCreateCardForm } from '../model/useCreateCardForm'
 
 type CreateCardModalProps = {

@@ -1,5 +1,7 @@
 import { create } from 'zustand'
+
 import { ApiError, formatRequestError } from '@/shared/api'
+
 import { getBoardColumns, moveBoardColumn } from '../api'
 import { byOrdinal, swapWithNeighbor } from './ordering'
 import type { BoardColumn } from './types'

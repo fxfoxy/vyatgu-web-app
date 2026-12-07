@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+
 import type { Board } from '../model/types'
 
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', {

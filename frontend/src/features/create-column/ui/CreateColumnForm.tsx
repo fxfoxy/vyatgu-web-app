@@ -1,5 +1,6 @@
 import { COLUMN_TITLE_MAX_LENGTH, type BoardColumn } from '@/entities/column'
 import { Alert, Button, ColorSwitchPicker, Input } from '@/shared/ui'
+
 import { useCreateColumnForm } from '../model/useCreateColumnForm'
 
 type CreateColumnFormProps = {

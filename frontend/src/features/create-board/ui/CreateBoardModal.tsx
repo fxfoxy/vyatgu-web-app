@@ -1,5 +1,6 @@
 import type { Board } from '@/entities/board'
 import { Modal } from '@/shared/ui'
+
 import { CreateBoardForm } from './CreateBoardForm'
 
 type CreateBoardModalProps = {

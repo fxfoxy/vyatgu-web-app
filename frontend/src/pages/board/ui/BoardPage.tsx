@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router'
+
 import { useBoards } from '@/entities/board'
 import { Alert, Button } from '@/shared/ui'
+
 import { BoardView } from './BoardView'
 
 export function BoardPage() {

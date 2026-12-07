@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+
 import { ChevronLeft, ChevronRight, Pencil } from 'lucide-react'
+
 import type { BoardColumn } from '../model/types'
 
 type ColumnCardProps = {

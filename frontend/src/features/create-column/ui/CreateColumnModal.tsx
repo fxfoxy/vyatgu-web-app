@@ -1,5 +1,6 @@
 import type { BoardColumn } from '@/entities/column'
 import { Modal } from '@/shared/ui'
+
 import { CreateColumnForm } from './CreateColumnForm'
 
 type CreateColumnModalProps = {

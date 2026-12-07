@@ -1,5 +1,7 @@
 import { create } from 'zustand'
+
 import { ApiError, formatRequestError } from '@/shared/api'
+
 import { getBoards } from '../api'
 import type { Board } from './types'
 

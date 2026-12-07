@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
+
 import { Plus } from 'lucide-react'
+
 import type { BoardColumn } from '@/entities/column'
-import { Alert, Button } from '@/shared/ui'
 import { ColumnCard } from '@/entities/column'
+import { Alert, Button } from '@/shared/ui'
 
 type ColumnsListProps = {
   columns: BoardColumn[]

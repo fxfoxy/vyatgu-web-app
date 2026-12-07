@@ -1,4 +1,3 @@
-import { useBoardForm } from '@/shared/lib/form'
 import {
   toCardPayload,
   validateCardForm,
@@ -6,6 +5,7 @@ import {
   type CardFormValues,
   type CardPayload,
 } from '@/entities/card'
+import { useBoardForm } from '@/shared/lib/form'
 
 type CreateCardAction = (columnId: number, input: CardPayload) => Promise<Card>
 

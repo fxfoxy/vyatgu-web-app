@@ -1,5 +1,7 @@
 import { useCallback, useEffect } from 'react'
+
 import { useShallow } from 'zustand/react/shallow'
+
 import { findFreeOrdinal } from './ordering'
 import { useColumnStore } from './store'
 import type { BoardColumn } from './types'

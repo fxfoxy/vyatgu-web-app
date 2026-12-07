@@ -1,8 +1,9 @@
 import { Droppable } from '@hello-pangea/dnd'
 import { Plus } from 'lucide-react'
+
 import type { Card } from '@/entities/card'
-import type { BoardColumn } from '@/entities/column'
 import { CardItem } from '@/entities/card'
+import type { BoardColumn } from '@/entities/column'
 
 type CardsListProps = {
   column: BoardColumn

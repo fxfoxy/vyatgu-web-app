@@ -1,5 +1,6 @@
 import { BOARD_TITLE_MAX_LENGTH, type Board } from '@/entities/board'
 import { Alert, Button, Input } from '@/shared/ui'
+
 import { useCreateBoardForm } from '../model/useCreateBoardForm'
 
 type CreateBoardFormProps = {

@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
+
 import type { User } from '@/shared/api'
 import { Alert, Button, Input } from '@/shared/ui'
+
 import { useRegisterForm } from '../model/useRegisterForm'
 
 type RegisterFormProps = {

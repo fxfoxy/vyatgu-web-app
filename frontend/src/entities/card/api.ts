@@ -1,4 +1,5 @@
 import { request } from '@/shared/api'
+
 import type { Card } from './model/types'
 
 /**
