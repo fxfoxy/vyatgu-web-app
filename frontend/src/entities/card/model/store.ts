@@ -1,6 +1,5 @@
-import { create } from 'zustand'
-
 import { ApiError, formatRequestError } from '@/shared/api'
+import { createDevStore } from '@/shared/lib/dev-store'
 import { createRequestGuard } from '@/shared/lib/request-guard'
 
 import {
@@ -53,7 +52,7 @@ type CardStore = {
 
 const requestGuard = createRequestGuard()
 
-export const useCardStore = create<CardStore>((set, get) => {
+export const useCardStore = createDevStore<CardStore>('cards', (set, get) => {
   const cardsFor = (boardId: number): Card[] => get().cardsByBoard[boardId] ?? []
 
   const setCardsFor = (boardId: number, cards: Card[]): void => {

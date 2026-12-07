@@ -1,6 +1,5 @@
-import { create } from 'zustand'
-
 import { ApiError, formatRequestError } from '@/shared/api'
+import { createDevStore } from '@/shared/lib/dev-store'
 import { createRequestGuard } from '@/shared/lib/request-guard'
 
 import { getBoardColumns, moveBoardColumn } from '../api'
@@ -26,7 +25,7 @@ type ColumnStore = {
 
 const requestGuard = createRequestGuard()
 
-export const useColumnStore = create<ColumnStore>((set, get) => {
+export const useColumnStore = createDevStore<ColumnStore>('columns', (set, get) => {
   const fetchColumns = async (boardId: number) => {
     const isCurrent = requestGuard.start(boardId)
     set((state) => ({

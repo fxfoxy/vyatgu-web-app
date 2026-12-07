@@ -1,6 +1,5 @@
-import { create } from 'zustand'
-
 import { ApiError, formatRequestError } from '@/shared/api'
+import { createDevStore } from '@/shared/lib/dev-store'
 import { createRequestGuard } from '@/shared/lib/request-guard'
 
 import { getBoards } from '../api'
@@ -23,7 +22,7 @@ type BoardStore = {
 
 const requestGuard = createRequestGuard()
 
-export const useBoardStore = create<BoardStore>((set, get) => {
+export const useBoardStore = createDevStore<BoardStore>('boards', (set, get) => {
   const fetchBoards = async () => {
     const isCurrent = requestGuard.start()
     set({ isLoading: true, error: '' })
