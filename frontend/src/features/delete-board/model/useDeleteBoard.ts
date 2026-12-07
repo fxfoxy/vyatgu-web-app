@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { useBoardStore } from '@/entities/board'
+import { useCardStore } from '@/entities/card'
+import { useColumnStore } from '@/entities/column'
 import { ApiError, formatRequestError } from '@/shared/api'
 import { deleteBoard } from '../api'
 
@@ -12,6 +15,10 @@ export function useDeleteBoard(boardId: number, onDeleted: () => void) {
 
     try {
       await deleteBoard(boardId)
+      // Доска и её данные удалены на бэкенде — чистим и клиентский кеш.
+      useBoardStore.getState().removeBoard(boardId)
+      useColumnStore.getState().clearBoard(boardId)
+      useCardStore.getState().clearBoard(boardId)
       onDeleted()
     } catch (requestError) {
       setError(

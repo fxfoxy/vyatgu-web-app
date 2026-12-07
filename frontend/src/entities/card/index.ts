@@ -1,4 +1,5 @@
 export { useBoardCards } from './model/useBoardCards'
+export { useCardStore } from './model/store'
 export {
   CARD_CONTENT_MAX_LENGTH,
   CARD_TITLE_MAX_LENGTH,
