@@ -2,6 +2,9 @@
 
 namespace App\Library\Api;
 
+use App\Library\Api\Exceptions\ApiException;
+use App\Library\Api\Exceptions\NotFoundApiException;
+use App\Library\Api\Exceptions\ParametersValidationApiException;
 use App\Library\Api\Requests\Board\CreateBoardRequest;
 use App\Library\Api\Requests\Board\DeleteBoardRequest;
 use App\Library\Api\Requests\Board\EditBoardRequest;
@@ -21,15 +24,41 @@ use App\Library\Api\Responses\BoardColumnResponseModel;
 use App\Library\Api\Responses\BoardResponseModel;
 use App\Library\Api\Responses\CardResponseModel;
 use App\Library\Api\Responses\UserResponseModel;
+use App\Library\Api\Responses\WeatherForecastResponseModel;
 use App\Library\Api\View\JsonView;
 use App\Library\Auth\UserAuth;
 use App\Library\Database\Board;
+use App\Library\Database\WeatherForecast;
 use App\Library\Framework\Routing\ControllerAbstract;
 use App\Library\Framework\Routing\HttpMethodsEnum;
 use App\Library\Framework\Routing\HttpRequest;
 use App\Library\Framework\Routing\ViewAbstract;
+use Throwable;
 
 final class FrontendController extends ControllerAbstract {
+    protected static function getExceptionActionResult(HttpRequest $request, Throwable $t): ViewAbstract {
+        $exceptionResult = new JsonView(['error' => 'Server error :(']);
+        $exceptionResult->setResponseCode(500);
+
+        if ($t instanceof ApiException) {
+            $errors = [
+                'error' => !empty($t->exposeMessage) ? $t->getMessage() : 'Unprocessable API request'
+            ];
+
+            if ($t instanceof ParametersValidationApiException) {
+                $errors['parameter_errors'] = $t->getErrors();
+            }
+
+            $httpCode = $t instanceof NotFoundApiException ? 404: 400;
+
+            $exceptionResult = new JsonView($errors);
+            $exceptionResult->setResponseCode($httpCode);
+        }
+
+        return $exceptionResult;
+    }
+
+
     /* User */
 
     public function registerAction(HttpRequest $request): ViewAbstract {
@@ -190,5 +219,16 @@ final class FrontendController extends ControllerAbstract {
         $orderColumnCardsRequest->execute();
 
         return new JsonView(['column_cards_order' => CardResponseModel::getList($orderColumnCardsRequest->cards)]);
+    }
+
+    /* Extra */
+
+    public function weatherForecastAction(HttpRequest $request): ViewAbstract {
+        $request->requireHttpMethod(HttpMethodsEnum::GET);
+        UserAuth::requireAuthUser();
+
+        $weather = WeatherForecast::latest('created_datetime')->first();
+
+        return new JsonView($weather ? WeatherForecastResponseModel::getInfo($weather) : []);
     }
 }

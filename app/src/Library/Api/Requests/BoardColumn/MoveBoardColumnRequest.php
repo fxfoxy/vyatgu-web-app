@@ -2,10 +2,10 @@
 
 namespace App\Library\Api\Requests\BoardColumn;
 
+use App\Library\Api\Exceptions\RequestApiException;
 use App\Library\Api\Parameters\IdParameter;
 use App\Library\Database\BoardColumn;
 use App\Library\Database\Database;
-use App\Library\Exceptions\RequestApiException;
 use App\Library\Framework\Routing\HttpMethodsEnum;
 use App\Library\Framework\Routing\HttpRequest;
 use Illuminate\Database\Eloquent\Collection;

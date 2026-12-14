@@ -2,9 +2,9 @@
 
 namespace App\Library\Api\Requests\BoardColumn;
 
+use App\Library\Api\Exceptions\RequestApiException;
 use App\Library\Api\Requests\RequestAbstract;
 use App\Library\Database\BoardColumn;
-use App\Library\Exceptions\RequestApiException;
 
 abstract class BoardColumnRequestAbstract extends RequestAbstract {
     protected function requireFreeOrdinalPosition(int $boardId, int $newOrdinalPosition): void {

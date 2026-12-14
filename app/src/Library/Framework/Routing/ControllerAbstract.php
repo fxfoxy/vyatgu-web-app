@@ -2,18 +2,14 @@
 
 namespace App\Library\Framework\Routing;
 
-use App\Library\Api\View\JsonView;
-use App\Library\Exceptions\ApiException;
-use App\Library\Exceptions\ControllerApiException;
-use App\Library\Exceptions\NotFoundApiException;
-use App\Library\Exceptions\ParametersValidationApiException;
-use App\Library\Exceptions\RoutingApiException;
+use App\Library\Api\Exceptions\ControllerApiException;
+use App\Library\Api\Exceptions\RoutingApiException;
 use App\Library\Framework\Routing\Generated\FeatureControllerMap;
 use App\Library\Framework\Utils;
 use App\Library\Super;
 use Throwable;
 
-class ControllerAbstract {
+abstract class ControllerAbstract {
     public static function processRequest(): void {
         $request = HttpRequest::createFromGlobals();
 
@@ -37,27 +33,7 @@ class ControllerAbstract {
         }
     }
 
-    protected static function getExceptionActionResult(HttpRequest $request, Throwable $t): ViewAbstract {
-        $exceptionResult = new JsonView(['error' => 'Server error :(']);
-        $exceptionResult->setResponseCode(500);
-
-        if ($t instanceof ApiException) {
-            $errors = [
-                'error' => !empty($t->exposeMessage) ? $t->getMessage() : 'Unprocessable API request'
-            ];
-
-            if ($t instanceof ParametersValidationApiException) {
-                $errors['parameter_errors'] = $t->getErrors();
-            }
-
-            $httpCode = $t instanceof NotFoundApiException ? 404: 400;
-
-            $exceptionResult = new JsonView($errors);
-            $exceptionResult->setResponseCode($httpCode);
-        }
-
-        return $exceptionResult;
-    }
+    abstract protected static function getExceptionActionResult(HttpRequest $request, Throwable $t): ViewAbstract;
 
     private static function getCurrentControllerClassName(HttpRequest $request): ?string {
         if (!$request->feature || !$request->controller) {

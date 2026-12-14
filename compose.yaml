@@ -48,6 +48,10 @@ services:
       retries: 3
       start_period: 10s
     restart: unless-stopped
+    # Что бы не "прилипали" корпоративные dns-резолверы, недоступные без VPN
+    dns:
+      - 77.88.8.8
+      - 8.8.8.8
 
   postgres:
     build:

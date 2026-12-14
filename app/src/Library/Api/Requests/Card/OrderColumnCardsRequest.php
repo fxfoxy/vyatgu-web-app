@@ -2,11 +2,11 @@
 
 namespace App\Library\Api\Requests\Card;
 
+use App\Library\Api\Exceptions\RequestApiException;
 use App\Library\Api\Parameters\ArrayParameter;
 use App\Library\Api\Parameters\IdParameter;
 use App\Library\Database\Card;
 use App\Library\Database\Database;
-use App\Library\Exceptions\RequestApiException;
 use Illuminate\Database\Eloquent\Collection;
 
 class OrderColumnCardsRequest extends CardRequestAbstract {
