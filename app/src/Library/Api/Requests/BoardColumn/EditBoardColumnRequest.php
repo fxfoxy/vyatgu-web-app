@@ -2,12 +2,12 @@
 
 namespace App\Library\Api\Requests\BoardColumn;
 
+use App\Library\Api\Exceptions\NotFoundApiException;
 use App\Library\Api\Parameters\ColorParameter;
 use App\Library\Api\Parameters\IdParameter;
 use App\Library\Api\Parameters\IntegerParameter;
 use App\Library\Api\Parameters\StringParameter;
 use App\Library\Database\BoardColumn;
-use App\Library\Exceptions\NotFoundApiException;
 use App\Library\Super;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 

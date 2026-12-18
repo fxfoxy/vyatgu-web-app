@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string         $title              Название колонки
  * @property string|null    $color              6 символов (hex-представление цвета)
  */
-class BoardColumn extends Model {
+final class BoardColumn extends Model {
     /**
      * @var bool
      */

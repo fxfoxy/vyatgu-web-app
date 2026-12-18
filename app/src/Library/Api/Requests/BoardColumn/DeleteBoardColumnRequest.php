@@ -2,11 +2,11 @@
 
 namespace App\Library\Api\Requests\BoardColumn;
 
+use App\Library\Api\Exceptions\NotFoundApiException;
 use App\Library\Api\Parameters\IdParameter;
 use App\Library\Database\BoardColumn;
 use App\Library\Database\Card;
 use App\Library\Database\Database;
-use App\Library\Exceptions\NotFoundApiException;
 use App\Library\Super;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 

@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon       $created_datetime
  * @property Carbon|null  $updated_datetime
  */
-class User extends Model {
+final class User extends Model {
     /**
      * @var string
      */

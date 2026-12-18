@@ -2,12 +2,12 @@
 
 namespace App\Library\Api\Requests\User;
 
+use App\Library\Api\Exceptions\RequestApiException;
 use App\Library\Api\Parameters\EmailParameter;
 use App\Library\Api\Parameters\StringParameter;
 use App\Library\Api\Requests\RequestAbstract;
 use App\Library\Auth\UserAuth;
 use App\Library\Database\User;
-use App\Library\Exceptions\RequestApiException;
 
 final class RegistrationRequest extends RequestAbstract {
     public function validate(): void {

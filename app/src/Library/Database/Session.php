@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string     $data
  * @property string     $expiration_datetime
  */
-class Session extends Model {
+final class Session extends Model {
     public $incrementing = false;
     public $timestamps   = false;
 

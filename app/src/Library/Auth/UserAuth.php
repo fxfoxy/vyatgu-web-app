@@ -2,9 +2,9 @@
 
 namespace App\Library\Auth;
 
+use App\Library\Api\Exceptions\LogoutException;
+use App\Library\Api\Exceptions\UnauthorizedApiException;
 use App\Library\Database\User;
-use App\Library\Exceptions\LogoutException;
-use App\Library\Exceptions\UnauthorizedApiException;
 use App\Library\Super;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 

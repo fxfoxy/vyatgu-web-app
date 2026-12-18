@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon         $created_datetime
  * @property Carbon|null    $updated_datetime
  */
-class Card extends Model {
+final class Card extends Model {
     /**
      * @var string
      */

@@ -2,7 +2,7 @@
 
 namespace App\Library\Framework\Routing;
 
-use App\Library\Exceptions\RequestMethodApiException;
+use App\Library\Api\Exceptions\RequestMethodApiException;
 use App\Library\Framework\Utils;
 use App\Library\Super;
 use JsonException;

@@ -2,10 +2,10 @@
 
 namespace App\Library\Api\Requests\Card;
 
+use App\Library\Api\Exceptions\NotFoundApiException;
 use App\Library\Api\Requests\RequestAbstract;
 use App\Library\Database\BoardColumn;
 use App\Library\Database\Card;
-use App\Library\Exceptions\NotFoundApiException;
 
 abstract class CardRequestAbstract extends RequestAbstract {
     protected function requireBoardColumnExists(int $boardId, int $boardColumnId): void {
