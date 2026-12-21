@@ -17,10 +17,12 @@ type InputProps = {
 }
 
 const baseClasses =
-  'rounded-md border px-3 py-2 text-sm shadow-sm outline-none transition focus:ring-2'
+  'rounded-md border bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:ring-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
 
-const normalClasses = 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-200'
-const errorClasses = 'border-red-400 focus:border-red-500 focus:ring-red-200'
+const normalClasses =
+  'border-slate-300 focus:border-indigo-500 focus:ring-indigo-200 dark:focus:ring-indigo-900'
+const errorClasses =
+  'border-red-400 focus:border-red-500 focus:ring-red-200 dark:border-red-500 dark:focus:ring-red-900'
 
 export function Input({
   name,
@@ -39,7 +41,7 @@ export function Input({
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="text-sm font-medium text-slate-700 dark:text-slate-300">
         {label}
       </label>
 
@@ -59,7 +61,7 @@ export function Input({
       />
 
       {error && (
-        <p id={errorId} className="text-sm text-red-600">
+        <p id={errorId} className="text-sm text-red-600 dark:text-red-400">
           {error}
         </p>
       )}

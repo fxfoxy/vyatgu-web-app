@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router'
 import { useBoardStore } from '@/entities/board'
 import { useCardStore } from '@/entities/card'
 import { useColumnStore } from '@/entities/column'
+import { useWeatherForecastStore, WeatherWidget } from '@/entities/weather-forecast'
 import { BoardPage } from '@/pages/board'
 import { LoginPage } from '@/pages/login'
 import { MainPage } from '@/pages/main'
@@ -25,12 +26,13 @@ export function App() {
       useBoardStore.getState().reset()
       useColumnStore.getState().reset()
       useCardStore.getState().reset()
+      useWeatherForecastStore.getState().reset()
     }
     previousUserId.current = userId
   }, [userId])
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
       <Header />
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-8">
@@ -45,7 +47,10 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-      <footer className="border-t border-slate-200 bg-white py-4 text-center text-sm text-slate-500">
+
+      {/* Плавающий виджет погоды — только авторизованным: API требует сессию. */}
+      {user && <WeatherWidget />}
+      <footer className="border-t border-slate-200 bg-white py-4 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
         © 2026 Учебный проект
       </footer>
     </div>

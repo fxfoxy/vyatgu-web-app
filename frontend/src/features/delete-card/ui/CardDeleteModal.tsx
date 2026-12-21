@@ -47,7 +47,7 @@ function CardDeleteContent({ card, onDelete, onCancel, onDeleted }: CardDeleteCo
     <div className="flex flex-col gap-4">
       <Alert message={error} />
 
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-600 dark:text-slate-400">
         Карточка «{card.title}» будет удалена. Это действие нельзя отменить.
       </p>
 

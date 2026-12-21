@@ -12,7 +12,7 @@ $defaultYandexConfig = [
 return [
     EnvironmentsEnum::TEST->value => $defaultYandexConfig,
     EnvironmentsEnum::DEV->value  => [
-        'pogoda_api_token' => new EncryptedValue('e295fcb73c335b118985203c8ee6c156ZbAzw6koK8LkZquavaLxuyKl8f5QBiFt14kawJV5XE4j6+Ys+Zhs4XQhgtrsLkBi'),
+        'pogoda_api_token' => new EncryptedValue('1b66b20ca3a953f79ca1f52da355649e/1RY7kCEUhqdzk2X8Hxjq3F0tc9IgKRj/s7UdF/ClaedJyx7gY5T6XVKm0pzT6Ec'),
         'latitude'         => 55.979517,
         'longitude'        => 37.455125,
     ],

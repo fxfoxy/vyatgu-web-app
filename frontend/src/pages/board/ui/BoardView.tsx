@@ -90,12 +90,14 @@ export function BoardView({ board, onBoardUpdated }: BoardViewProps) {
         <div className="flex min-w-0 flex-col gap-1">
           <Link
             to="/"
-            className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700"
+            className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             <ArrowLeft size={16} aria-hidden />
             Мои доски
           </Link>
-          <h1 className="text-2xl font-semibold break-words text-slate-900">{board.title}</h1>
+          <h1 className="text-2xl font-semibold break-words text-slate-900 dark:text-slate-100">
+            {board.title}
+          </h1>
         </div>
 
         <div className="flex flex-wrap gap-2">

@@ -9,7 +9,7 @@ export function RequireAuth() {
   const { user, isLoading } = useAuth()
 
   if (isLoading) {
-    return <p className="py-16 text-center text-slate-500">Загрузка…</p>
+    return <p className="py-16 text-center text-slate-500 dark:text-slate-400">Загрузка…</p>
   }
 
   if (!user) {

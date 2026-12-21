@@ -17,7 +17,7 @@ export function BoardsList({ boards, isLoading, error, onRetry, onCreate }: Boar
         {Array.from({ length: 3 }, (_, index) => (
           <div
             key={index}
-            className="h-28 animate-pulse rounded-lg border border-slate-200 bg-white"
+            className="h-28 animate-pulse rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
           />
         ))}
       </div>
@@ -37,9 +37,11 @@ export function BoardsList({ boards, isLoading, error, onRetry, onCreate }: Boar
 
   if (boards.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
-        <h2 className="text-lg font-semibold text-slate-900">Пока нет досок</h2>
-        <p className="max-w-md text-slate-600">Создайте первую доску, чтобы начать работу.</p>
+      <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Пока нет досок</h2>
+        <p className="max-w-md text-slate-600 dark:text-slate-400">
+          Создайте первую доску, чтобы начать работу.
+        </p>
         <Button onClick={onCreate}>Создать доску</Button>
       </div>
     )

@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 
 @layer base {
+  /* Нативные элементы (скроллбары, поля ввода) сами подстраиваются под тему ОС. */
+  :root {
+    color-scheme: light dark;
+  }
+
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;

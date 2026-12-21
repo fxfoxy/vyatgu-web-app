@@ -12,7 +12,7 @@ type CardItemProps = {
 }
 
 const iconButtonClasses =
-  'grid size-6 shrink-0 place-items-center rounded text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'
+  'grid size-6 shrink-0 place-items-center rounded text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-slate-200'
 
 export function CardItem({ card, index, onEdit, onDelete }: CardItemProps) {
   return (
@@ -23,8 +23,10 @@ export function CardItem({ card, index, onEdit, onDelete }: CardItemProps) {
           {...provided.draggableProps}
           {...provided.dragHandleProps}
           className={[
-            'relative flex cursor-grab flex-col gap-1.5 rounded-md border bg-white p-3 shadow-sm transition active:cursor-grabbing',
-            snapshot.isDragging ? 'border-indigo-300 shadow-lg' : 'border-slate-200',
+            'relative flex cursor-grab flex-col gap-1.5 rounded-md border bg-white p-3 shadow-sm transition active:cursor-grabbing dark:bg-slate-800',
+            snapshot.isDragging
+              ? 'border-indigo-300 shadow-lg dark:border-indigo-500'
+              : 'border-slate-200 dark:border-slate-700',
           ].join(' ')}
         >
           <div className="flex items-start gap-2">
@@ -35,13 +37,13 @@ export function CardItem({ card, index, onEdit, onDelete }: CardItemProps) {
                 style={{ backgroundColor: `#${card.color}` }}
               />
             )}
-            <p className="min-w-0 flex-1 text-sm font-medium break-words text-slate-900">
+            <p className="min-w-0 flex-1 text-sm font-medium break-words text-slate-900 dark:text-slate-100">
               {card.title}
             </p>
           </div>
 
           {card.content && (
-            <p className="line-clamp-2 text-xs whitespace-pre-wrap break-words text-slate-500">
+            <p className="line-clamp-2 text-xs whitespace-pre-wrap break-words text-slate-500 dark:text-slate-400">
               {card.content}
             </p>
           )}

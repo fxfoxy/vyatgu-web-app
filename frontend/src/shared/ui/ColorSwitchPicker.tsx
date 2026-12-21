@@ -22,7 +22,7 @@ export function ColorSwitchPicker({
 
   return (
     <div className="flex flex-col gap-2">
-      <span id={labelId} className="text-sm font-medium text-slate-700">
+      <span id={labelId} className="text-sm font-medium text-slate-700 dark:text-slate-300">
         {label}
       </span>
 
@@ -38,8 +38,8 @@ export function ColorSwitchPicker({
           aria-pressed={value === null}
           className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
             value === null
-              ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
-              : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400'
+              ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+              : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-500'
           }`}
         >
           Без цвета
@@ -55,15 +55,15 @@ export function ColorSwitchPicker({
             style={{ backgroundColor: `#${color}` }}
             className={`size-7 rounded-full border-2 transition ${
               value === color
-                ? 'border-indigo-500 ring-2 ring-indigo-200'
-                : 'border-white shadow-sm hover:scale-110'
+                ? 'border-indigo-500 ring-2 ring-indigo-200 dark:ring-indigo-800'
+                : 'border-white shadow-sm hover:scale-110 dark:border-slate-900'
             }`}
           />
         ))}
       </div>
 
       {error && (
-        <p id={errorId} className="text-sm text-red-600">
+        <p id={errorId} className="text-sm text-red-600 dark:text-red-400">
           {error}
         </p>
       )}

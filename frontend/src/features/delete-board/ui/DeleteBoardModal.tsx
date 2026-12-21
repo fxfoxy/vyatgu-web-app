@@ -31,7 +31,7 @@ function DeleteBoardContent({ board, onCancel, onDeleted }: DeleteBoardContentPr
     <div className="flex flex-col gap-4">
       <Alert message={error} />
 
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-600 dark:text-slate-400">
         Доска «{board.title}» будет удалена. Это действие нельзя отменить.
       </p>
 

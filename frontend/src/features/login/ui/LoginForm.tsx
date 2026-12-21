@@ -42,9 +42,12 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         Войти
       </Button>
 
-      <p className="text-center text-sm text-slate-600">
+      <p className="text-center text-sm text-slate-600 dark:text-slate-400">
         Нет аккаунта?{' '}
-        <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-700">
+        <Link
+          to="/register"
+          className="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+        >
           Зарегистрироваться
         </Link>
       </p>

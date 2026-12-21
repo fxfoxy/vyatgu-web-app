@@ -33,11 +33,15 @@ export function BoardCard({ board }: BoardCardProps) {
   return (
     <Link
       to={`/boards/${board.board_id}`}
-      className="flex h-full flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+      className="flex h-full flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-600"
     >
-      <h3 className="text-lg font-semibold break-words text-slate-900">{board.title}</h3>
+      <h3 className="text-lg font-semibold break-words text-slate-900 dark:text-slate-100">
+        {board.title}
+      </h3>
 
-      {dateLabel && <p className="mt-auto text-sm text-slate-500">{dateLabel}</p>}
+      {dateLabel && (
+        <p className="mt-auto text-sm text-slate-500 dark:text-slate-400">{dateLabel}</p>
+      )}
     </Link>
   )
 }
